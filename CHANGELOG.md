@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.2.0](https://github.com/dvanoni/notero/compare/v2.1.0...v2.2.0) (2026-12-12)
+
+
+### Features
+
+* Support Zotero 11 ([#868](https://github.com/dvanoni/notero/issues/868)) ([459c1dc](https://github.com/dvanoni/notero/commit/459c1dc6ad4caaabe6cfe94b5ed13cdfa5ac12ef))
+
 ## [2.1.0](https://github.com/dvanoni/notero/compare/v2.0.0...v2.1.0) (2026-08-19)
 
 

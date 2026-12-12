@@ -75,7 +75,13 @@ export async function saveConnection(
 
   if (existingLogin) {
     logger.debug('Updating existing login for bot ID:', tokenResponse.bot_id);
-    Services.logins.modifyLogin(existingLogin, loginInfo);
+    // `modifyLogin` was removed in Zotero 11 and replaced with `modifyLoginAsync`
+    if (Services.logins.modifyLogin) {
+      Services.logins.modifyLogin(existingLogin, loginInfo);
+    } else {
+      // oxlint-disable-next-line no-non-null-assertion
+      await Services.logins.modifyLoginAsync!(existingLogin, loginInfo);
+    }
   } else {
     logger.debug('Adding new login for bot ID:', tokenResponse.bot_id);
     await Services.logins.addLoginAsync(loginInfo);
@@ -87,7 +93,13 @@ export async function removeConnection(botId: string): Promise<void> {
 
   if (login) {
     logger.debug('Removing login for bot ID:', botId);
-    Services.logins.removeLogin(login);
+    // `removeLogin` was removed in Zotero 11 and replaced with `removeLoginAsync`
+    if (Services.logins.removeLogin) {
+      Services.logins.removeLogin(login);
+    } else {
+      // oxlint-disable-next-line no-non-null-assertion
+      await Services.logins.removeLoginAsync!(login);
+    }
   } else {
     logger.warn('No login found for bot ID:', botId);
   }

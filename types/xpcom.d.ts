@@ -67,11 +67,20 @@ declare namespace XPCOM {
     addLoginAsync(
       login: nsILoginInfo | Partial<nsILoginMetaInfo>,
     ): Promise<nsILoginInfo | nsILoginMetaInfo>;
-    modifyLogin(
+    /** @deprecated removed in Zotero 11; use {@link modifyLoginAsync} instead */
+    modifyLogin?(
       oldLogin: nsILoginInfo,
       newLoginData: nsILoginInfo | Partial<nsILoginInfo | nsILoginMetaInfo>,
     ): void;
-    removeLogin(login: nsILoginInfo): void;
+    /** @since Zotero 11 (Firefox ESR 153) */
+    modifyLoginAsync?(
+      oldLogin: nsILoginInfo,
+      newLoginData: nsILoginInfo | Partial<nsILoginInfo | nsILoginMetaInfo>,
+    ): Promise<void>;
+    /** @deprecated removed in Zotero 11; use {@link removeLoginAsync} instead */
+    removeLogin?(login: nsILoginInfo): void;
+    /** @since Zotero 11 (Firefox ESR 153) */
+    removeLoginAsync?(login: nsILoginInfo): Promise<void>;
     searchLoginsAsync(
       matchData: Pick<nsILoginInfo, 'origin'> &
         Partial<Omit<nsILoginInfo, 'username' | 'password'> | nsILoginMetaInfo>,
